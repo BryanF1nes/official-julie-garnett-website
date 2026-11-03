@@ -1,5 +1,6 @@
 import julieProf from '../assets/professional-julie.png';
 import daisyBook from '../assets/daisys-delightful-day.png';
+import samanthaBook from "../assets/samantha-seeds.png";
 import award from '../assets/bookfest-award.png';
 import { Header } from './header';
 import { Navigation } from './navigation';
@@ -55,34 +56,60 @@ export const HomePage = (() => {
     }
 
     const bookContent = () => {
-        const bookSection = document.createElement('div');
-        bookSection.className = "homepage-book-container";
+    const bookSection = document.createElement('div');
+    bookSection.className = "homepage-book-container";
 
-        bookSection.innerHTML = `
+    bookSection.innerHTML = `
         <svg class="flipped" viewBox="0 0 1440 200" preserveAspectRatio="none">
             <path fill="#B495F5" d="M0,96 C240,160 480,160 720,130 C960,100 1200,50 1440,90 L1440,320 L0,320 Z"></path>
         </svg>
-        <div class="book-content">
+
+        <!-- Daisy's Delightful Day -->
+        <section class="book-content">
             <div class="book-img">
-                <img src=${daisyBook} alt="">
-                <img id="award" src="${award}" alt="">
+                <img src="${daisyBook}" alt="Daisy's Delightful Day book cover">
+                <img id="award" src="${award}" alt="BookFest Award">
             </div>
+
             <div class="book-blurb">
                 <h1>Daisy's Delightful Day</h1>
-                <p>Daisy's Delightful Day is the story of Palm Sunday told through the eyes of the donkey. Meet
-                    Daisy, a sweet, young donkey who lives on a farm but has big dreams of living in the city. It is
-                    another beautiful day on the farm when suddenly, her normal routine gets disrupted. Daisy finds
-                    herself in the city! Here, she has a unique encounter with someone who will change her life
-                    forever.
+                <p>
+                    Daisy's Delightful Day is the story of Palm Sunday told through the eyes of the donkey.
+                    Meet Daisy, a sweet, young donkey who lives on a farm but has big dreams of living in the city.
+                    It is another beautiful day on the farm when suddenly, her normal routine gets disrupted.
+                    Daisy finds herself in the city! Here, she has a unique encounter with someone who will
+                    change her life forever.
+
                     <span>Third Place Winner of the BookFest Awards Fall 2025</span>
                 </p>
-                <button id="buyNow">Buy Now</button>
+                <button data-url="https://www.authorhouse.com/en/bookstore/bookdetails/860746-daisys-delightful-day" id="buyNow">Buy Now</button>
             </div>
-        </div>
+        </section>
+
+        <!-- Samantha Seeds -->
+        <section class="book-content reverse">
+            <div class="book-img samantha">
+                <img src="${samanthaBook}" alt="Samantha Seeds book cover">
+            </div>
+
+            <div class="book-blurb">
+                <h1>Samantha Seeds</h1>
+                <p>Something wonderful is about to grow in Miss Greene's kindergarten classroom!
+
+                When each student receives a tiny mystery seed to plant at home, excitement fills the air. Some children lovingly water their seeds, watch them with anticipation, and patiently wait for new life to appear. Others become distracted, give up, or forget to care for their little pots altogether.
+
+                As the mystery unfolds, Miss Greene gently reveals that the seeds were teaching an even greater lesson all along. Inspired by Jesus' Parable of the Sower, this heartwarming story helps children discover that God's Word is like a precious seed. When planted in hearts that are cared for with faith, love, and obedience, it can grow into something beautiful.
+
+                Filled with wonder, gentle encouragement, and timeless biblical truth, this delightful picture book invites young readers to cultivate hearts where God's love can take deep root and flourish.
+                </p>
+                <button data-url="https://square.link/u/KFYk9Jcr" id="buyNow">Pre Order</button>
+            </div>
+        </section>
         `;
 
         return bookSection;
-    }
+    };
+
 
     return { init }
 })()

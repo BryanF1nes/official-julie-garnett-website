@@ -10,7 +10,7 @@ export const Header = (() => {
 
     const render = () => {
         createHeader();
-        banner("Pre-order Samantha's Seeds from November 1st - November 21st!")
+        banner("Pre-order Samantha's Seeds from November 3rd - November 21st!")
     }
 
     const banner = (message) => {

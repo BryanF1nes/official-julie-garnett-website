@@ -340,6 +340,7 @@ p {
     display: flex;
     align-items: center;
     flex-direction: column;
+    gap: 5rem;
 }
 
 .book-content {
@@ -353,12 +354,26 @@ p {
     gap: 10rem;
 }
 
+.book-content.reverse {
+    flex-direction: row-reverse;
+}
+
 .book-section {
     margin-bottom: 300px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 5rem;
+}
+
+.book-img.samantha {
+    width: 400px;
+
+    .book-img.samantha img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
 }
 
 .book-img {
