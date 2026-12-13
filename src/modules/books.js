@@ -33,7 +33,7 @@ export const Books = (() => {
             awardSpan: null,
             buyNow: true,
             buyNowLink: "https://square.link/u/KFYk9Jcr",
-            buyNowText: "Pre-Order Now",
+            buyNowText: "Buy Now",
             hasAward: false,
         }
     ]

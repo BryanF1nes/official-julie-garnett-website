@@ -10,7 +10,9 @@ export const Header = (() => {
 
     const render = () => {
         createHeader();
-        banner("Pre-order Samantha's Seeds from November 3rd - November 21st!")
+        banner('Merry Christmas - 2 Corinthians 9:15')
+        snowCanvas()
+        snowEffect()
     }
 
     const banner = (message) => {
