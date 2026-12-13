@@ -56,10 +56,10 @@ export const HomePage = (() => {
     }
 
     const bookContent = () => {
-    const bookSection = document.createElement('div');
-    bookSection.className = "homepage-book-container";
+        const bookSection = document.createElement('div');
+        bookSection.className = "homepage-book-container";
 
-    bookSection.innerHTML = `
+        bookSection.innerHTML = `
         <svg class="flipped" viewBox="0 0 1440 200" preserveAspectRatio="none">
             <path fill="#B495F5" d="M0,96 C240,160 480,160 720,130 C960,100 1200,50 1440,90 L1440,320 L0,320 Z"></path>
         </svg>
@@ -102,7 +102,7 @@ export const HomePage = (() => {
 
                 Filled with wonder, gentle encouragement, and timeless biblical truth, this delightful picture book invites young readers to cultivate hearts where God's love can take deep root and flourish.
                 </p>
-                <button data-url="https://square.link/u/KFYk9Jcr" id="buyNow">Pre Order</button>
+                <button data-url="https://square.link/u/KFYk9Jcr" id="buyNow">Buy Now</button>
             </div>
         </section>
         `;
