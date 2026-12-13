@@ -8,7 +8,7 @@
     "build": "webpack --config webpack.prod.js",
     "build:prod": "webpack --config webpack.prod.js",
     "pretty": "npx prettier . --write",
-    "deploy": "npm run build:prod && gh-pages -d dist"
+    "deploy": "npm run build:prod && gh-pages -d dist --branch gh-pages --no-history"
   },
   "keywords": [],
   "author": "",
