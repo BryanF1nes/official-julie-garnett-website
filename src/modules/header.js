@@ -1,4 +1,5 @@
 let animationId = null;
+let snowEnabled = true;
 
 export const Header = (() => {
     const el = {
@@ -10,9 +11,13 @@ export const Header = (() => {
 
     const render = () => {
         createHeader();
-        banner('Merry Christmas - 2 Corinthians 9:15')
-        snowCanvas()
-        snowEffect()
+        banner('Merry Christmas - 2 Corinthians 9:15');
+        snowCanvas();
+        snowToggle();
+
+        if (snowEnabled) {
+            startSnow();
+        }
     }
 
     const banner = (message) => {
@@ -24,6 +29,53 @@ export const Header = (() => {
         banner.appendChild(bannerMessage);
         document.body.appendChild(banner);
         return banner;
+    }
+
+    const startSnow = () => {
+        if (animationId) return;
+
+        snowEffect();
+    }
+
+    const stopSnow = () => {
+        if (animationId) {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+        }
+
+        const canvas = document.getElementById("snow-canvas");
+        const ctx = canvas?.getContext("2d");
+
+        ctx?.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    const snowToggle = () => {
+        const container = document.createElement("label");
+        const toggle = document.createElement("input");
+        const slider = document.createElement("span");
+
+        container.className = "snow-toggle";
+        container.title = "Toggle snowfall effect";
+
+        toggle.type = "checkbox";
+        toggle.id = "snow-toggle";
+        toggle.checked = snowEnabled;
+        toggle.setAttribute("aria-label", "Toggle snowfall effect");
+
+        slider.className = "slider";
+
+        container.append(toggle, slider);
+        document.body.appendChild(container);
+
+        toggle.addEventListener("change", () => {
+            snowEnabled = toggle.checked;
+
+            if (snowEnabled) {
+                startSnow();
+            } else {
+                stopSnow();
+            }
+        });
     }
 
     const snowCanvas = () => {
@@ -39,8 +91,6 @@ export const Header = (() => {
     const snowEffect = () => {
         const canvas = document.getElementById("snow-canvas");
         const ctx = canvas.getContext("2d");
-
-        if (animationId) cancelAnimationFrame(animationId)
 
         const maxFlakes = 100;
         let flakes = [];

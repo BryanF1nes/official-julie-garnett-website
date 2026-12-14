@@ -93,6 +93,57 @@ p {
     }
 }
 
+/** Snow Toggle **/
+.snow-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+    z-index: 1000;
+}
+
+.snow-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.snow-toggle .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #777;
+    border-radius: 34px;
+    transition: 0.3s;
+}
+
+.snow-toggle .slider::before {
+    content: "";
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.snow-toggle input:checked+.slider {
+    background-color: #2196F3;
+}
+
+.snow-toggle input:checked+.slider::before {
+    transform: translateX(24px);
+}
+
+.snow-toggle input:focus-visible+.slider {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
 /** Navigation **/
 .navigation {
     padding-top: 400px;
@@ -837,6 +888,18 @@ footer {
     .book-content {
         flex-direction: column;
         gap: 5rem;
+    }
+
+    .book-content.reverse {
+        flex-direction: column;
+        gap: 5rem;
+
+        .book-img {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
     }
 
     .book-blurb {
